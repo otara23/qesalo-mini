@@ -25,7 +25,8 @@
   "agro": "Farm", "map": "Map",
   "marketing": "Marketing",
   "admin": "Superadmin",
-  "grants": "Grants"
+  "grants": "Grants",
+  "acct": "Accountant's panel"
  },
  "role": {
   "admin": "Administrator",
@@ -867,5 +868,6 @@
   "group":{"fail":"Not met","unknown":"To be confirmed","pass":"Met","info":"Computation"},
   "secondary":"(secondary source)","image":"(read from an image)","review":"To be checked — {what} {d}","review_item":"to be checked: {what} {d}","parcel_only":"only this parcel is taken out",
   "barred":"Barred suppliers ({n})","money":"Co-financing","own":"Own money","act":"Act","tap":"Tap a row for its rules, evidence, date and source",
-  "note":"Facts, not advice: what the program requires and what the company's papers show. Sources {d} · checked {c}. „To be confirmed“ = a fact not on file, or something the company has to do."}
+  "note":"Facts, not advice: what the program requires and what the company's papers show. Sources {d} · checked {c}. „To be confirmed“ = a fact not on file, or something the company has to do."},
+ "acct": {"todo":"To do","todo_none":"Nothing to do right now","ok":"In order","ok_none":"Nothing yet","na":"Not checked yet","unread":"Could not read","other":"Other deadlines","cal_note":"Applies if the company has taxable property or land","in30":"Within 30 days: {n}","in90":"Within 90 days: {n}","tick_q":"Filed?","ticked":"Filed · {who} · {at}","file":"File to the chat","build":"📑 Build again","build_m":"📑 Build again · {month}","done":{"file":"The file is in the chat","tick_on":"Marked: filed","tick_off":"Mark removed","build":"Building — the files arrive in the chat in a few minutes","ok":"Done"},"why":{"rebuild":"This version cannot be sent to your chat — tap “📑 Build again”","busy":"Try again in a little while — at most 5 files in 10 minutes","test":"View mode (/as): nothing was done","dry":"Test server: nothing was done","no_decl":"This company's declaration files do not come to you","decl_not_built":"This declaration is not built yet","decl_month":"This month's file cannot be built yet","dup":"Already building — the files arrive in a few minutes","fail":"That did not work — try again"},"err":"Could not read it now — try again","no_access":"The accountant's panel of this company is not open to you","foot":"✓ and ☐ are marks only — nothing changes on rs.ge, in ORIS or at the bank"}
 }

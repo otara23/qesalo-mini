@@ -17,8 +17,8 @@
 // open rows and the view's params() kept), polling with `since` while the socket is down, nothing while hidden, and a
 // reload that keeps the tab, company and filters when the site serves a newer version.json. A load sequence guard: an
 // answer that a newer load (a tap) has overtaken is dropped.
-import { t, tOr, setStrings, setLocale, esc, mt, caps, SYM, symOf, tm, card, nameIn, levelText } from "./ui.js?v=a706252.202611151758";
-import { createLive } from "./live.js?v=a706252.202611151758";
+import { t, tOr, setStrings, setLocale, esc, mt, caps, SYM, symOf, tm, card, nameIn, levelText } from "./ui.js?v=b8b9ee7.202611262355";
+import { createLive } from "./live.js?v=b8b9ee7.202611262355";
 
 // the function's address is written once, in index.html (<meta name="qesalo-api">): the doctor's Pages check reads the
 // served index.html for it (lib/doctor/checks.mjs PAGES.marker)
@@ -258,17 +258,20 @@ async function switchLang(l) {
 
 // სუპერადმინი (otar-1011 W1, plans/bot-v3-otar-1011.md §1.2): a person's row = { op: view_as, id } - the function writes
 // view_as on the REAL admin's bot_people row, the row the chat's /as writes - then that person's panel (tabs, scope,
-// language) from home; id null (the view-as bar's „გასვლა") = back to the admin's own panel, on the admin tab
+// language) from their first tab (zaza-panel §8: "" = the function's own[0]); id null (the view-as bar's „გასვლა") =
+// back to the admin's own panel, on the admin tab
 async function viewAs(id) {
   try {
     const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: TG ? TG.initData : "", op: "view_as", id: id || null }) });
     if (!r.ok) { const b = await r.json().catch(() => ({})); return fail(r.status === 403 ? t("app.err_403") : t("app.err_load", { e: esc(b.error || r.status) })); }
   } catch (e) { return fail(t("app.err_net")); }
   localLang = null;
-  return load(id ? "home" : "admin");
+  return load(id ? "" : "admin");
 }
 
-// the tab to open: a Direct Link's startapp=<tab>[_<company>] (bot-v3 §2.1), else ?tab= (the bot's buttons), else home
+// the tab to open: a Direct Link's startapp=<tab>[_<company>] (bot-v3 §2.1), else ?tab= (the bot's buttons), else ""
+// (zaza-panel §8): no tab asked = the function opens the person's first tab (index.ts own[0]) - home for the nursery's
+// people as before, the accountant's panel for the accountant
 function startTab() {
   // the tripwire's reload a moment ago (W-RT): the tab and company the person was on win over the link they came by
   try {
@@ -278,7 +281,7 @@ function startTab() {
   const sp = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || "";
   const m = sp.match(/^([a-z_]+?)(?:_(nursery|main|both))?$/);
   if (m) { if (m[2] && !scope) scope = m[2]; return m[1]; }
-  return new URLSearchParams(location.search).get("tab") || "home";
+  return new URLSearchParams(location.search).get("tab") || "";
 }
 
 async function boot() {
@@ -287,7 +290,7 @@ async function boot() {
   $("#tabs").addEventListener("scroll", drawPos, { passive: true });
   window.addEventListener("resize", drawPos);
   await setLang(storedLang() || hintLang() || "ka", false);
-  const start = startTab(), tab = /^[a-z_]+$/.test(start) ? start : "home";
+  const start = startTab(), tab = /^[a-z_]+$/.test(start) ? start : "";
   // a Mini App opened from a reply-keyboard button gets no initData (core.telegram.org/bots/webapps: WebAppInitData „is
   // empty if the Mini App was launched from a keyboard button"): the function could not tell who it is. Then the page
   // hands the tab back to the bot (sendData closes it; the bot answers with an inline 🌿 button, which carries initData).

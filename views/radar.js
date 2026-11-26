@@ -1,6 +1,6 @@
 // რადარი (the main company; wave polish1 - the tender radar of featA): every open tender on the radar, our history at
 // its procurer; facts only, no advice.
-import { t, esc, num, gel, card, row, stat, dy, cut, radarName } from "../ui.js?v=a706252.202611151758";
+import { t, esc, num, gel, card, row, stat, dy, cut, radarName } from "../ui.js?v=b8b9ee7.202611262355";
 
 export default function view(d) {
   const T = d.tenders || [], amt = (x) => (x.estimate_gel != null ? gel(x.estimate_gel) : esc(x.estimate_ccy || "—"));
