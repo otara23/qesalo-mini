@@ -113,7 +113,7 @@
   "doctor_pages": "Доктор: страница панели (GitHub Pages)",
   "doctor_ai": "Доктор: OpenRouter, ElevenLabs, бюджет на вопросы",
   "doctor_kb": "Доктор: ночная сборка и деплой базы знаний",
-  "oris_opening": "ORIS: входящие остатки (долги)"
+  "oris_opening": "ORIS: входящие остатки (долги)", "oris_checks": "Проверки ORIS (своевременность, полнота, правильность)"
  },
  "app": {
   "brand": "QESALO",

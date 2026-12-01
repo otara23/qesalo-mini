@@ -19,7 +19,7 @@
   "tender_radar": "ტენდერების რადარი (procurement.gov.ge)", "calendar": "ვადების კალენდარი (ცოდნის ბაზა)",
   "grant_radar": "გრანტების რადარი (matsne, rda.gov.ge, დონორები)",
   "bank_balances_bog": "BOG ნაშთები ყოველ წუთს (ორივე კომპანია)", "bank_balances_tbc": "TBC ნაშთები ყოველ წუთს (მწვანე სახლი)", "bank_balances_procredit": "ProCredit ნაშთები ყოველ წუთს (მწვანე სახლი)",
-  "doctor": "ექიმი (ყოველ 5 წუთში ყველაფერს ამოწმებს)", "doctor_pc": "ექიმი: ეს კომპიუტერი (ამოცანები, დისკები, Tailscale)", "doctor_db": "ექიმი: Supabase (ბაზა, ზომა, Realtime)", "doctor_vercel": "ექიმი: Vercel (ბოტის პასუხები)", "doctor_edge": "ექიმი: პანელის Edge Function", "doctor_pages": "ექიმი: პანელის გვერდი (GitHub Pages)", "doctor_ai": "ექიმი: OpenRouter, ElevenLabs, კითხვების ბიუჯეტი", "doctor_kb": "ექიმი: ცოდნის ბაზის ღამის აწყობა და deploy", "oris_opening": "ORIS საწყისი ნაშთები (ვალები)"
+  "doctor": "ექიმი (ყოველ 5 წუთში ყველაფერს ამოწმებს)", "doctor_pc": "ექიმი: ეს კომპიუტერი (ამოცანები, დისკები, Tailscale)", "doctor_db": "ექიმი: Supabase (ბაზა, ზომა, Realtime)", "doctor_vercel": "ექიმი: Vercel (ბოტის პასუხები)", "doctor_edge": "ექიმი: პანელის Edge Function", "doctor_pages": "ექიმი: პანელის გვერდი (GitHub Pages)", "doctor_ai": "ექიმი: OpenRouter, ElevenLabs, კითხვების ბიუჯეტი", "doctor_kb": "ექიმი: ცოდნის ბაზის ღამის აწყობა და deploy", "oris_opening": "ORIS საწყისი ნაშთები (ვალები)", "oris_checks": "ORIS-ის შემოწმებები (დროულობა, სისრულე, სისწორე)"
  },
  "app": {
   "brand": "ᲥᲔᲡᲐᲚᲝ", "brand_plain": "ქესალო", "two_companies": "ორი კომპანია", "both": "ორივე",

@@ -4,7 +4,7 @@
 // its evidence and date, the rule and its act and article, „(მეორადი წყარო)" for a secondary source, „(სურათიდან)" for a
 // figure read off an image, and the review mark while a change of its act waits. Facts only, never advice. The data is
 // mini/functions/mini/grants.ts (grants_live, written by the PC's checker lib/grants/check.mjs).
-import { t, esc, num, card, stat, detRow, dy } from "../ui.js?v=b8b9ee7.202611262355";
+import { t, esc, num, card, stat, detRow, dy } from "../ui.js?v=d614b14.202612011141";
 
 const isOpen = (r) => r.status === "open" || r.status === "rolling";
 const DOT = { fail: "bad", unknown: "warn", pass: "ok", info: "info" };

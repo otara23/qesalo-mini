@@ -113,7 +113,7 @@
   "doctor_pages": "Doctor: the panel's page (GitHub Pages)",
   "doctor_ai": "Doctor: OpenRouter, ElevenLabs, question budget",
   "doctor_kb": "Doctor: knowledge base nightly build and deploy",
-  "oris_opening": "ORIS opening balances (debts)"
+  "oris_opening": "ORIS opening balances (debts)", "oris_checks": "ORIS checks (timely, complete, correct)"
  },
  "app": {
   "brand": "QESALO",
