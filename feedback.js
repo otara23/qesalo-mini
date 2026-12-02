@@ -8,24 +8,25 @@
 // Words: its own table below, ka / ru / en by <html lang> (W-I18N sets it; Georgian until then) - moved to
 // mini/i18n/<lang>.json by W-I18N if it wants them there. Design C: zero radius, 3 px frames, no easing (two-frame
 // steps), status = a shape plus a word; the page's tokens (--q-*), both themes.
+// fb-answer (02.12): a note the system answered shows its answer under it („პასუხი:" + the function's `answer`, its lines kept).
 const STR = {
   ka: { open: "💬 შენიშვნა ან იდეა", title: "შენიშვნა", about: "ჩანართი", ph: "რა უნდა შეიცვალოს, რა არ მუშაობს, რა გაკლიათ?", pic: "📎 სურათი (არასავალდებულო)",
     pic_off: "✕ სურათის მოხსნა", send: "გაგზავნა", sending: "იგზავნება…", close: "დახურვა", mine: "ჩემი ბოლო შენიშვნები", all: "ბოლო შენიშვნები",
     none: "ჯერ არცერთი.", ok: "✓ მივიღე — #{id}. ოთარი ნახავს; როცა აშენდება, ჩატში მოგწერთ.", err: "ვერ გაიგზავნა — სცადეთ თავიდან.",
     err_many: "დღეს ბევრი შენიშვნაა — ხვალ სცადეთ.", err_big: "სურათი 2 მბ-ზე დიდია.", err_pic: "ეს სურათი ვერ წავიკითხე — სხვა სცადეთ.",
-    pic_cap: "ამ თვის სურათების ლიმიტი ამოიწურა — შენიშვნა სურათის გარეშე წავიდა.", left: "{n} სიმბოლო დარჩა", test: "ტესტი",
+    pic_cap: "ამ თვის სურათების ლიმიტი ამოიწურა — შენიშვნა სურათის გარეშე წავიდა.", left: "{n} სიმბოლო დარჩა", test: "ტესტი", reply: "პასუხი:",
     st: { new: "ახალი", seen: "ნანახია", to_build: "ასაშენებელია", built: "აშენდა", dismissed: "არა" } },
   ru: { open: "💬 Замечание или идея", title: "Замечание", about: "Вкладка", ph: "Что изменить, что не работает, чего не хватает?", pic: "📎 Картинка (необязательно)",
     pic_off: "✕ Убрать картинку", send: "Отправить", sending: "Отправляю…", close: "Закрыть", mine: "Мои последние замечания", all: "Последние замечания",
     none: "Пока ни одного.", ok: "✓ Получено — #{id}. Отар посмотрит; когда будет готово, напишу в чат.", err: "Не отправилось — попробуйте ещё раз.",
     err_many: "Сегодня уже много замечаний — попробуйте завтра.", err_big: "Картинка больше 2 МБ.", err_pic: "Не удалось прочитать картинку — попробуйте другую.",
-    pic_cap: "Лимит картинок на месяц исчерпан — замечание ушло без картинки.", left: "осталось {n} символов", test: "тест",
+    pic_cap: "Лимит картинок на месяц исчерпан — замечание ушло без картинки.", left: "осталось {n} символов", test: "тест", reply: "Ответ:",
     st: { new: "новое", seen: "просмотрено", to_build: "в работе", built: "готово", dismissed: "нет" } },
   en: { open: "💬 A note or an idea", title: "Note", about: "Tab", ph: "What should change, what does not work, what is missing?", pic: "📎 Picture (optional)",
     pic_off: "✕ Remove the picture", send: "Send", sending: "Sending…", close: "Close", mine: "My last notes", all: "Last notes",
     none: "None yet.", ok: "✓ Received — #{id}. Otar will see it; when it is built I will write in the chat.", err: "Not sent — please try again.",
     err_many: "Many notes today already — please try tomorrow.", err_big: "The picture is over 2 MB.", err_pic: "Could not read this picture — try another.",
-    pic_cap: "This month's picture limit is used up — the note went without it.", left: "{n} characters left", test: "test",
+    pic_cap: "This month's picture limit is used up — the note went without it.", left: "{n} characters left", test: "test", reply: "Answer:",
     st: { new: "new", seen: "seen", to_build: "to build", built: "built", dismissed: "no" } },
 };
 const SHAPE = { new: "info", seen: "info", to_build: "warn", built: "ok", dismissed: "idle" };
@@ -93,7 +94,7 @@ function drawList(list) {
   const admin = (list || []).some((x) => x.by);
   el.innerHTML = `<div class="fb-lh">${esc(mt(admin ? S.all : S.mine))}</div>` + (!list || !list.length ? `<div class="fb-it"><div class="fb-it-m mut">${esc(S.none)}</div></div>`
     : list.map((x) => `<div class="fb-it"><div class="fb-it-h"><span>#${x.id}</span><span>${esc(when(x.at))}</span><span class="fb-st"><span class="dot ${SHAPE[x.status] || "info"}"></span>${esc(S.st[x.status] || x.status)}</span>${x.test ? `<span>· ${esc(S.test)}</span>` : ""}${x.by ? `<span>· ${esc(x.by)}</span>` : ""}${x.image ? "<span>· 📎</span>" : ""}</div>`
-      + `<div class="fb-it-m">${esc(x.message)}</div>${x.status === "built" && x.built_note ? `<div class="fb-it-n">${esc(x.built_note)}</div>` : ""}</div>`).join(""));
+      + `<div class="fb-it-m">${esc(x.message)}</div>${x.status === "built" && x.built_note ? `<div class="fb-it-n">${esc(x.built_note)}</div>` : ""}${x.answer ? `<div class="fb-it-n"><b>${esc(S.reply)}</b> ${esc(x.answer).replace(/\n/g, "<br>")}</div>` : ""}</div>`).join(""));
 }
 function say(text, ok) { const el = $("#fb-say"); el.hidden = !text; el.className = "fb-msg " + (ok ? "ok" : "bad"); el.textContent = text || ""; }
 function counter() { const ta = $("#fb-ta"), n = MAX - ta.value.length; $("#fb-n").textContent = fill(S.left, { n }); $("#fb-send").disabled = sending || !ta.value.trim(); }

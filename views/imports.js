@@ -1,5 +1,5 @@
 // იმპორტი (the main company; the bot's card M6): the current year's customs declarations.
-import { t, tOr, esc, num, gel, dt, card, row, stat } from "../ui.js?v=d614b14.202612011141";
+import { t, tOr, esc, num, gel, dt, card, row, stat } from "../ui.js?v=f4b19a3.202612020947";
 
 export default function view(d) {
   const R = d.registers || [], last = R.map((r) => r.last_reg_date).sort().pop();
