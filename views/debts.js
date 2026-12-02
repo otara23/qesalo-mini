@@ -10,7 +10,7 @@
 // Design C „ნახაზი": framed sheet, two figures as the hero cells (one per side - never a difference), a sort control
 // (amount | age) as a segmented strip, rows with a scale bar (share of the largest row of that list), tap = the
 // documents sheet (the shell's .det), the title block with sources and the rule at the end. Nothing eases.
-import { t, lang, esc, num, gel, dt, caps, cut } from "../ui.js?v=f4b19a3.202612020947";
+import { t, lang, esc, num, gel, dt, caps, cut } from "../ui.js?v=f2f547b.202612021004";
 
 const L = (k, p) => t("debts." + k, p);
 const S = { me: null, secs: [], pass: false, sort: "amount", all: {} };

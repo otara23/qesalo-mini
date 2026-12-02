@@ -16,8 +16,8 @@
 // face (lag, new lines, the year card, the class x month matrix, bank / rs.ge <-> books) sits behind „დეტალური ხედი".
 // The investor (the nursery only): the sheet alone, his accounts without codes and without a drill. No sheet for a person
 // (the function's walled rule, or a failed read): the tab as it was. Numbers and walls: mini/functions/mini/bsheet.ts.
-import { t, tOr, lang, esc, num, gel, dt, card, row, stat, mt } from "../ui.js?v=f4b19a3.202612020947";
-import { section, accountRow, keyOf, isOpen, slot, moreOf, drillCss, cpt, monShort, amt, sgn, redrawView } from "./drill-ui.js?v=f4b19a3.202612020947";
+import { t, tOr, lang, esc, num, gel, dt, card, row, stat, mt } from "../ui.js?v=f2f547b.202612021004";
+import { section, accountRow, keyOf, isOpen, slot, moreOf, drillCss, cpt, monShort, amt, sgn, redrawView } from "./drill-ui.js?v=f2f547b.202612021004";
 
 const L = (k, p) => t("books." + k, p);
 const V = { side: "d", detail: {}, more: {} };   // the matrix reading: d = debit turnover, c = credit turnover; detail[co] = the fold open; more[key] = accounts shown

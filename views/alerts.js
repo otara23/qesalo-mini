@@ -1,6 +1,6 @@
 // შეტყობინებები (both companies): the open alerts the gate routes to this person; a.ack (wave polish1) = the person may
 // close it - a ✓ cell, as the bot's ✓ under a push.
-import { t, esc, card, tm, lvl } from "../ui.js?v=f4b19a3.202612020947";
+import { t, esc, card, tm, lvl } from "../ui.js?v=f2f547b.202612021004";
 
 export default function view(d) {
   const A = d.alerts || [];

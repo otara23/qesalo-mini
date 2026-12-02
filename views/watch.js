@@ -1,6 +1,6 @@
 // დასადასტურებელი (both companies; wave polish1 - the bot's „rs.ge დასადასტურებელი" card of featC, the whole lists):
 // purchase invoices we must confirm, sales the buyer has not confirmed (the 15 largest buyers one by one), saved waybills.
-import { t, esc, num, gel, card, row, stat, dy, until, detRow } from "../ui.js?v=f4b19a3.202612020947";
+import { t, esc, num, gel, card, row, stat, dy, until, detRow } from "../ui.js?v=f2f547b.202612021004";
 
 export default function view(d) {
   const P = d.purchase || { rows: [] }, Sa = d.sale || { buyers: [] }, Wb = d.waybills || { rows: [] }, co = d.company === "main" ? "w" : "wn";

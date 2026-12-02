@@ -2,7 +2,7 @@
 // taxref (11.11.2026, schema/057): the card is read on the portal by hand, so v_v6_tax's card_balance = the newest
 // snapshot less the Treasury's overpayment refunds that reached the bank after it (card_snapshot, card_refunds,
 // card_refund_on); when there is one, the hero says so in one line and the comparison shows the three steps.
-import { t, num, gel, dt, card, row } from "../ui.js?v=f4b19a3.202612020947";
+import { t, num, gel, dt, card, row } from "../ui.js?v=f2f547b.202612021004";
 
 export default function view(d) {
   const tx = d.tax || {}; const v = d.vat || [];

@@ -9,7 +9,7 @@
 // data-acct-co (never data-co: that is the header's company switch). One tap disables the sheet's buttons and loads the
 // tab again with { acct: { do, company, id, want, month } }; the answer carries `done`, drawn as a banner on top.
 // Under the both-companies scope the view is called once per company, as on every tab.
-import { t, tOr, esc, num, card, mt, monthName } from "../ui.js?v=f4b19a3.202612020947";
+import { t, tOr, esc, num, card, mt, monthName } from "../ui.js?v=f2f547b.202612021004";
 
 let last = null;   // the action of the last tap (the banner's tick words when the answer does not say on / off)
 const has = (me, go) => !!go && ((me && me.tabs) || []).includes(go);

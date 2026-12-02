@@ -5,8 +5,8 @@
 // account opens to its months and lines (./drill-ui.js; a supplier's lines read as debt: + = owed more). The 18.06
 // purchase debt (3 1 10 26) is not in the payables by the standing ruling, and says so. The main company: nine rows
 // of its measured balance-sheet map (main() below, debug-1011 #4). A view of the books - nothing here judges an account.
-import { t, esc, num, gel, dt, card, row } from "../ui.js?v=f4b19a3.202612020947";
-import { section, accountRow, keyOf, isOpen, drillCss, amt, toggleLocal, redrawView } from "./drill-ui.js?v=f4b19a3.202612020947";
+import { t, esc, num, gel, dt, card, row } from "../ui.js?v=f2f547b.202612021004";
+import { section, accountRow, keyOf, isOpen, drillCss, amt, toggleLocal, redrawView } from "./drill-ui.js?v=f2f547b.202612021004";
 
 const L = (k, p) => t("wc." + k, p);
 // the order and words of today's tab; payables read as a positive debt
